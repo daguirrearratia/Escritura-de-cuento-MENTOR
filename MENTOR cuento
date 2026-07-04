@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentor de Escritura Personalizado</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f7f4; padding: 20px; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        input, textarea { width: 100%; margin: 10px 0; padding: 10px; border: 2px solid #cbd5e0; border-radius: 8px; box-sizing: border-box; }
+        button { background-color: #319795; color: white; border: none; padding: 15px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mentor de Escritura (OA 14)</h1>
+        <label>Nombre del estudiante:</label>
+        <input type="text" id="nombreEstudiante" placeholder="Escribe tu nombre aquí">
+        
+        <label>Texto a revisar:</label>
+        <textarea id="textoEstudiante" rows="8" placeholder="Escribe tu título, inicio, desarrollo o cierre..."></textarea>
+        
+        <button onclick="enviarAlMentor()">Enviar al Mentor Personalizado</button>
+    </div>
+
+    <script>
+        function enviarAlMentor() {
+            const nombre = document.getElementById("nombreEstudiante").value || "Estudiante";
+            const texto = document.getElementById("textoEstudiante").value;
+            
+            const prompt = `Hola, mi nombre es ${nombre}. Actúa como mi mentor experto en escritura (OA 14 de 6° básico).
+            Estamos trabajando en mi cuento. Voy a enviarte una parte a la vez (Título, Inicio, Desarrollo o Cierre).
+            Analiza el siguiente fragmento: "${texto}"
+            - Dirígete a mí por mi nombre: ${nombre}.
+            - Evalúa según los indicadores del OA 14 (estructura, conectores o descripción según corresponda a la parte).
+            - No corrijas el texto. Hazme preguntas guía para que yo pueda mejorarlo.
+            - Termina preguntándome si quiero revisar otra parte o ajustar algo más.`;
+            
+            navigator.clipboard.writeText(prompt);
+            alert("¡Hola " + nombre + "! Prompt copiado. Pégalo en Gemini para comenzar tu tutoría.");
+            window.open("https://gemini.google.com/", "_blank");
+        }
+    </script>
+</body>
+</html>
